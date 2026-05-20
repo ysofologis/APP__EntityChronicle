@@ -1,0 +1,91 @@
+# ── docker-compose.yml ────────────────────────────────────────────────
+# One-command startup for EntityChronicle MVP stack.
+#
+# Usage:
+#   cp .env.example .env      # fill in your API keys and SMTP config
+#   docker compose up --build
+#
+# Access:
+#   http://localhost          (frontend)
+#   http://localhost/api/docs (FastAPI Swagger docs)
+#
+version: "3.9"
+
+services:
+  # ── Backend ──────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ec_backend
+    restart: unless-stopped
+    expose:
+      - "8000"
+    volumes:
+      # Persist SQLite database across restarts
+      - ec_db:/app
+    environment:
+      # News API (https://newsapi.org — free tier: 100 req/day)
+      - NEWSAPI_KEY=${NEWSAPI_KEY:-}
+      # LLM (OpenAI-compatible endpoint)
+      - LLM_API_KEY=${LLM_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      - LLM_ENDPOINT=${LLM_ENDPOINT:-https://api.openai.com/v1}
+      # Scheduler
+      - SCHEDULER_ENABLED=${SCHEDULER_ENABLED:-true}
+      - NEWS_POLL_INTERVAL_MIN=${NEWS_POLL_INTERVAL_MIN:-30}
+      # SMTP (configure your mail server here)
+      - SMTP_HOST=${SMTP_HOST:-localhost}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER:-}
+      - SMTP_PASSWORD=${SMTP_PASSWORD:-}
+      - SMTP_FROM=${SMTP_FROM:-noreply@entitychronicle.local}
+      - SMTP_USE_TLS=${SMTP_USE_TLS:-true}
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    networks:
+      - ec_net
+
+  # ── Frontend (nginx) ────────────────────────────────────────────────
+  frontend:
+    image: nginx:alpine
+    container_name: ec_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      # Built React app from the frontend container
+      - ec_frontend_dist:/usr/share/nginx/html:ro
+      # nginx configuration
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - ec_net
+
+  # ── Optional: frontend builder ───────────────────────────────────────
+  # Uncomment the entire builder section and change
+  # frontend volumes to use builder output if you want to build inside Docker.
+  # builder:
+  #   image: node:22-alpine
+  #   working_dir: /app
+  #   volumes:
+  #     - ./frontend:/app
+  #   command: sh -c "npm install && npm run build"
+  #   profiles:
+  #     - build
+
+networks:
+  ec_net:
+    driver: bridge
+
+volumes:
+  # SQLite database file
+  ec_db:
+  # Built React app (populated by builder or bind-mounted from host)
+  ec_frontend_dist:

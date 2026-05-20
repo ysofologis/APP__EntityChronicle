@@ -1,0 +1,91 @@
+# ─── Environment & Secrets ────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ─── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+*.so
+.Python
+.mypy_cache/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+.env/
+*.venv
+
+# pip / poetry
+pip-log.txt
+pip-delete-this-directory.txt
+poetry.lock
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# ─── Node / Frontend ───────────────────────────────────────────────────────
+node_modules/
+.npm
+.yarn/
+.pnp
+.pnp.js
+
+# Build outputs
+frontend/dist/
+frontend/build/
+
+# Capacitor
+android/
+ios/
+*.xcworkspace
+*.xcuserstate
+*.xcodeproj/
+*.hprof
+
+# Vite dev server
+vite.config.ts.timestamp-*
+
+# ─── Database ─────────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# ─── Logs ─────────────────────────────────────────────────────────────────
+*.log
+logs/
+*.log.*
+
+# ─── IDE / Editor ─────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-*
+
+# ─── Test coverage ─────────────────────────────────────────────────────────
+htmlcov/
+.coverage
+coverage.xml
+*.cover
+
+# ─── Cache / Temp ─────────────────────────────────────────────────────────
+.cache/
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig

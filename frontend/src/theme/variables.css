@@ -1,0 +1,70 @@
+:root {
+  --ion-color-primary: #6366f1;
+  --ion-color-primary-rgb: 99, 102, 241;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: #4f46e5;
+
+  --ion-background-color: #0f0f23;
+  --ion-background-color-rgb: 15, 15, 35;
+  --ion-text-color: #e2e8f0;
+  --ion-text-color-rgb: 226, 232, 240;
+  --ion-toolbar-background: #1a1a2e;
+  --ion-item-background: #1a1a2e;
+  --ion-card-background: #1e1e36;
+  --ion-border-color: #2d2d4a;
+
+  --ion-color-success: #22c55e;
+  --ion-color-warning: #f59e0b;
+  --ion-color-danger: #ef4444;
+  --ion-color-info: #3b82f6;
+}
+
+ion-split-pane {
+  --side-width: 280px;
+}
+
+.sidebar-header {
+  padding: 16px 16px 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+}
+
+.alert-badge {
+  margin-left: auto;
+}
+
+.alert-icon.critical {
+  color: var(--ion-color-danger);
+}
+
+.alert-icon.warning {
+  color: var(--ion-color-warning);
+}
+
+.alert-icon.info {
+  color: var(--ion-color-info);
+}
+
+.relevance-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ion-border-color);
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.relevance-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--ion-color-primary), var(--ion-color-info));
+}
+
+.entity-card {
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.entity-card:hover {
+  transform: translateX(4px);
+}
